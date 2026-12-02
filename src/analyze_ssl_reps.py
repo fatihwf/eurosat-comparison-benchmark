@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Dict
@@ -32,7 +33,12 @@ def eval_kmeans_l2(npz_path: Path) -> Dict[str, float]:
     }
 
 
-def plot_simclr_curves(std_metrics: Dict, dom_metrics: Dict, out_path: Path) -> None:
+def plot_simclr_curves(
+    std_metrics: Dict,
+    dom_metrics: Dict,
+    out_path: Path,
+    lang: str = "tr",
+) -> None:
     """Plot NT-Xent loss, Val k-NN Acc, and L2 feature std over 200 pretraining epochs."""
     fig, axes = plt.subplots(1, 3, figsize=(17, 5), dpi=160)
 
@@ -58,28 +64,44 @@ def plot_simclr_curves(std_metrics: Dict, dom_metrics: Dict, out_path: Path) -> 
     axes[0].grid(True, linestyle="--", alpha=0.3)
     axes[0].legend()
 
-    axes[1].axhline(93.68, color="#2ca02c", linestyle="--", lw=1.4, label="ImageNet Linear Probe (%93.68)")
+    lp_label = "ImageNet Linear Probe (93.68%)" if lang == "en" else "ImageNet Linear Probe (%93.68)"
+    axes[1].axhline(93.68, color="#2ca02c", linestyle="--", lw=1.4, label=lp_label)
     axes[1].set_title("Val k-NN Accuracy (k=20, tau=0.1)", fontsize=11, fontweight="bold")
     axes[1].set_xlabel("Epoch")
     axes[1].set_ylabel("Accuracy (%)")
     axes[1].grid(True, linestyle="--", alpha=0.3)
     axes[1].legend(loc="lower right")
 
-    axes[2].axhline(1.0 / np.sqrt(512), color="gray", linestyle="--", lw=1.4, label="Teorik 1/sqrt(512) = 0.0442")
-    axes[2].set_title("Temsil Cokmesi Kontrolu (L2 Std)", fontsize=11, fontweight="bold")
+    theo_label = "Theoretical 1/sqrt(512) = 0.0442" if lang == "en" else "Teorik 1/sqrt(512) = 0.0442"
+    axes[2].axhline(1.0 / np.sqrt(512), color="gray", linestyle="--", lw=1.4, label=theo_label)
+    axes[2].set_title(
+        "Representation Collapse Check (L2 Std)" if lang == "en" else "Temsil Cokmesi Kontrolu (L2 Std)",
+        fontsize=11,
+        fontweight="bold",
+    )
     axes[2].set_xlabel("Epoch")
-    axes[2].set_ylabel("Ortalama Boyut Std")
+    axes[2].set_ylabel("Mean Dimension Std" if lang == "en" else "Ortalama Boyut Std")
     axes[2].grid(True, linestyle="--", alpha=0.3)
     axes[2].legend(loc="lower right")
 
-    fig.suptitle("SimCLR On Egitim Yakinsamasi (200 Epoch, 18.900 Etiketsiz Train)", fontsize=13, fontweight="bold", y=1.02)
+    suptitle = (
+        "SimCLR Pretraining Convergence (200 Epochs, 18,900 Unlabeled Train Images)"
+        if lang == "en"
+        else "SimCLR On Egitim Yakinsamasi (200 Epoch, 18.900 Etiketsiz Train)"
+    )
+    fig.suptitle(suptitle, fontsize=13, fontweight="bold", y=1.02)
     fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
 
 
 def main() -> None:
-    outputs_dir = Path("./outputs")
+    parser = argparse.ArgumentParser(description="Analyze SimCLR representations and plot curves")
+    parser.add_argument("--outputs_dir", type=str, default="./outputs")
+    parser.add_argument("--lang", type=str, default="tr", choices=["tr", "en"])
+    args = parser.parse_args()
+
+    outputs_dir = Path(args.outputs_dir)
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
     with Path("./runs/simclr_standard/pretrain_metrics.json").open("r", encoding="utf-8") as f:
@@ -88,7 +110,7 @@ def main() -> None:
         dom_m = json.load(f)
 
     plot_path = outputs_dir / "simclr_pretrain_curves.png"
-    plot_simclr_curves(std_m, dom_m, plot_path)
+    plot_simclr_curves(std_m, dom_m, plot_path, lang=args.lang)
 
     targets_to_eval = {
         "imagenet_raw": Path("./runs/imagenet_raw/test_embeddings.npz"),

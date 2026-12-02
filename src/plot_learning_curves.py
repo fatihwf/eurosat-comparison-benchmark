@@ -36,6 +36,7 @@ def plot_single_run_curves(
     run_name: str,
     grouped: Dict[str, List[Dict]],
     out_path: Path,
+    lang: str = "tr",
 ) -> None:
     """Plot 2x2 Train/Val Loss vs. Epoch curves (mean ± std across seeds) for one strategy."""
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), dpi=160)
@@ -44,7 +45,7 @@ def plot_single_run_curves(
     for ax, regime in zip(axes_flat, REGIMES):
         items = grouped.get(regime, [])
         if not items:
-            ax.set_title(f"{regime} (veri yok)")
+            ax.set_title(f"{regime} ({'no data' if lang == 'en' else 'veri yok'})")
             ax.axis("off")
             continue
 
@@ -56,14 +57,15 @@ def plot_single_run_curves(
         tr_mean, tr_std = tr_losses.mean(axis=0), tr_losses.std(axis=0, ddof=1 if len(items) > 1 else 0)
         va_mean, va_std = va_losses.mean(axis=0), va_losses.std(axis=0, ddof=1 if len(items) > 1 else 0)
 
-        ax.plot(epochs, tr_mean, color="#1f77b4", lw=2.0, label="Train Loss (ort.)")
+        ax.plot(epochs, tr_mean, color="#1f77b4", lw=2.0, label="Train Loss (mean)" if lang == "en" else "Train Loss (ort.)")
         ax.fill_between(epochs, tr_mean - tr_std, tr_mean + tr_std, color="#1f77b4", alpha=0.18)
 
-        ax.plot(epochs, va_mean, color="#d62728", lw=2.0, label="Val Loss (ort.)")
+        ax.plot(epochs, va_mean, color="#d62728", lw=2.0, label="Val Loss (mean)" if lang == "en" else "Val Loss (ort.)")
         ax.fill_between(epochs, va_mean - va_std, va_mean + va_std, color="#d62728", alpha=0.18)
 
         mean_best_ep = float(np.mean(best_eps))
-        ax.axvline(mean_best_ep, color="#2ca02c", linestyle="--", lw=1.2, alpha=0.8, label=f"Ort. Best Ep ({mean_best_ep:.0f})")
+        best_lbl = f"Mean Best Ep ({mean_best_ep:.0f})" if lang == "en" else f"Ort. Best Ep ({mean_best_ep:.0f})"
+        ax.axvline(mean_best_ep, color="#2ca02c", linestyle="--", lw=1.2, alpha=0.8, label=best_lbl)
 
         n_samples = items[0]["config"]["num_train_samples"]
         test_acc_mean = np.mean([it["test_top1_acc"] * 100.0 for it in items])
@@ -77,12 +79,12 @@ def plot_single_run_curves(
         ax.grid(True, linestyle="--", alpha=0.3)
         ax.legend(loc="upper right", fontsize=8.5)
 
-    fig.suptitle(
-        f"{run_name} — Train Loss & Val Loss vs. Epoch (3 Seed Ort. ± Std)",
-        fontsize=13,
-        fontweight="bold",
-        y=0.99,
+    suptitle = (
+        f"{run_name} — Train Loss & Val Loss vs. Epoch (3-Seed Mean ± Std)"
+        if lang == "en"
+        else f"{run_name} — Train Loss & Val Loss vs. Epoch (3 Seed Ort. ± Std)"
     )
+    fig.suptitle(suptitle, fontsize=13, fontweight="bold", y=0.99)
     fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
@@ -91,19 +93,28 @@ def plot_single_run_curves(
 def plot_val_loss_comparison(
     all_runs: Dict[str, Dict[str, List[Dict]]],
     out_path: Path,
+    lang: str = "tr",
 ) -> None:
     """Compare Val Loss curves across all completed strategies per regime."""
     colors = {
         "scratch": "#4c566a",
         "imagenet_linear_probe": "#1f77b4",
-        "imagenet_partial_ft": "#ff7f0e",
+        "imagenet_partial_ft": "#17becf",
         "imagenet_full_ft": "#2ca02c",
+        "simclr_standard_lp": "#9467bd",
+        "simclr_domain_lp": "#ff7f0e",
+        "simclr_domain_partial_ft": "#e377c2",
+        "simclr_domain_full_ft": "#d62728",
     }
     labels = {
         "scratch": "Scratch",
         "imagenet_linear_probe": "ImageNet Linear Probe",
         "imagenet_partial_ft": "ImageNet Partial FT (layer4+fc)",
         "imagenet_full_ft": "ImageNet Full FT",
+        "simclr_standard_lp": "SimCLR Standard LP",
+        "simclr_domain_lp": "SimCLR Domain LP",
+        "simclr_domain_partial_ft": "SimCLR Domain Partial FT",
+        "simclr_domain_full_ft": "SimCLR Domain Full FT",
     }
 
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), dpi=160)
@@ -119,16 +130,22 @@ def plot_val_loss_comparison(
                 epochs,
                 va_mean,
                 color=colors.get(run_name, None),
-                lw=2.0,
+                lw=1.8,
                 label=labels.get(run_name, run_name),
             )
-        ax.set_title(f"Val Loss Karsilastirmasi — {regime}", fontsize=11, fontweight="bold")
+        title_prefix = "Validation Loss Comparison" if lang == "en" else "Val Loss Karsilastirmasi"
+        ax.set_title(f"{title_prefix} — {regime}", fontsize=11, fontweight="bold")
         ax.set_xlabel("Epoch")
-        ax.set_ylabel("Val Loss")
+        ax.set_ylabel("Validation Loss" if lang == "en" else "Val Loss")
         ax.grid(True, linestyle="--", alpha=0.3)
-        ax.legend(loc="upper right", fontsize=8.5)
+        ax.legend(loc="upper right", fontsize=8.0)
 
-    fig.suptitle("Strateji Bazli Val Loss vs. Epoch Karsilastirmasi", fontsize=13, fontweight="bold", y=0.99)
+    suptitle = (
+        "Strategy-Wise Validation Loss vs. Epoch Comparison"
+        if lang == "en"
+        else "Strateji Bazli Val Loss vs. Epoch Karsilastirmasi"
+    )
+    fig.suptitle(suptitle, fontsize=13, fontweight="bold", y=0.99)
     fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
@@ -143,6 +160,7 @@ def main() -> None:
     )
     parser.add_argument("--runs_root", type=str, default="./runs")
     parser.add_argument("--outputs_dir", type=str, default="./outputs")
+    parser.add_argument("--lang", type=str, default="tr", choices=["tr", "en"])
     args = parser.parse_args()
 
     runs_root = Path(args.runs_root)
@@ -157,12 +175,12 @@ def main() -> None:
             continue
         loaded_runs[run_name] = grouped
         out_path = outputs_dir / f"loss_curves_{run_name}.png"
-        plot_single_run_curves(run_name, grouped, out_path)
+        plot_single_run_curves(run_name, grouped, out_path, lang=args.lang)
         print(f"[Saved] {out_path.resolve()} (regimes: {list(grouped.keys())})")
 
     if len(loaded_runs) >= 2:
         comp_path = outputs_dir / "loss_curves_comparison.png"
-        plot_val_loss_comparison(loaded_runs, comp_path)
+        plot_val_loss_comparison(loaded_runs, comp_path, lang=args.lang)
         print(f"[Saved] {comp_path.resolve()}")
 
 

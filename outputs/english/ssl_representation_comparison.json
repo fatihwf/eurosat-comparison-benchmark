@@ -1,0 +1,26 @@
+{
+  "imagenet_raw": {
+    "silhouette": 0.099,
+    "ari": 0.4925,
+    "nmi": 0.5859,
+    "feature_std": 0.0284
+  },
+  "simclr_standard_ep200": {
+    "silhouette": 0.1739,
+    "ari": 0.7526,
+    "nmi": 0.7848,
+    "feature_std": 0.0344
+  },
+  "simclr_domain_ep200": {
+    "silhouette": 0.1329,
+    "ari": 0.5582,
+    "nmi": 0.6668,
+    "feature_std": 0.0372
+  },
+  "scratch_100pct_seed42": {
+    "silhouette": 0.4079,
+    "ari": 0.9381,
+    "nmi": 0.9308,
+    "feature_std": 0.0323
+  }
+}

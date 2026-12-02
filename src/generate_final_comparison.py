@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -47,7 +48,7 @@ def load_all_summaries(runs_root: Path) -> List[Dict]:
     return all_rows
 
 
-def plot_benchmark_curves(rows: List[Dict], out_path: Path) -> None:
+def plot_benchmark_curves(rows: List[Dict], out_path: Path, lang: str = "tr") -> None:
     """Plot Test Accuracy and Macro-F1 scaling across label regimes."""
     by_model: Dict[str, Dict[str, Dict]] = {}
     for r in rows:
@@ -74,14 +75,25 @@ def plot_benchmark_curves(rows: List[Dict], out_path: Path) -> None:
             linestyle=ls, marker=marker, markersize=7, lw=2.0, capsize=3,
         )
 
-    for ax, title, ylabel in [
-        (axes[0], "Test Top-1 Accuracy (%) vs. Etiket Orani", "Test Accuracy (%)"),
-        (axes[1], "Test Macro-F1 (%) vs. Etiket Orani", "Test Macro-F1 (%)"),
-    ]:
+    x_ticks = ["1% (189)", "5% (945)", "20% (3,780)", "100% (18,900)"] if lang == "en" else X_LABELS
+    panel_specs = (
+        [
+            (axes[0], "Test Top-1 Accuracy (%) vs. Label Regime", "Test Accuracy (%)"),
+            (axes[1], "Test Macro-F1 (%) vs. Label Regime", "Test Macro-F1 (%)"),
+        ]
+        if lang == "en"
+        else [
+            (axes[0], "Test Top-1 Accuracy (%) vs. Etiket Orani", "Test Accuracy (%)"),
+            (axes[1], "Test Macro-F1 (%) vs. Etiket Orani", "Test Macro-F1 (%)"),
+        ]
+    )
+    xlabel = "Labeled Training Data" if lang == "en" else "Etiketli Train Verisi"
+
+    for ax, title, ylabel in panel_specs:
         ax.set_title(title, fontsize=12, fontweight="bold")
         ax.set_xticks(x)
-        ax.set_xticklabels(X_LABELS, fontsize=10)
-        ax.set_xlabel("Etiketli Train Verisi", fontsize=11)
+        ax.set_xticklabels(x_ticks, fontsize=10)
+        ax.set_xlabel(xlabel, fontsize=11)
         ax.set_ylabel(ylabel, fontsize=11)
         ax.set_ylim(72.0, 100.0)
         ax.grid(True, linestyle="--", alpha=0.3)
@@ -96,12 +108,12 @@ def plot_benchmark_curves(rows: List[Dict], out_path: Path) -> None:
         frameon=True,
         fontsize=9.5,
     )
-    fig.suptitle(
-        "EuroSAT (4.050 Test) — Scratch vs. ImageNet-1K vs. SimCLR (3 Seed Ort. ± Std)",
-        fontsize=14,
-        fontweight="bold",
-        y=1.01,
+    suptitle = (
+        "EuroSAT (4,050 Test) — Scratch vs. ImageNet-1K vs. SimCLR (3-Seed Mean ± Std)"
+        if lang == "en"
+        else "EuroSAT (4.050 Test) — Scratch vs. ImageNet-1K vs. SimCLR (3 Seed Ort. ± Std)"
     )
+    fig.suptitle(suptitle, fontsize=14, fontweight="bold", y=1.01)
     fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
@@ -136,16 +148,27 @@ def compute_tsne_and_kmeans(npz_path: Path) -> Tuple[np.ndarray, np.ndarray, Lis
     return tsne_2d, targets, classes, metrics
 
 
-def plot_embedding_comparison(runs_root: Path, out_path: Path) -> Dict[str, Dict[str, float]]:
+def plot_embedding_comparison(runs_root: Path, out_path: Path, lang: str = "tr") -> Dict[str, Dict[str, float]]:
     """Plot 2x3 Test embedding t-SNE grid across raw and fine-tuned representations."""
-    panels = [
-        ("IMAGENET1K_V1 Ham (Donmus)", runs_root / "imagenet_raw" / "test_embeddings.npz"),
-        ("SimCLR Standard ep200 (Etiketsiz)", runs_root / "simclr_standard" / "test_embeddings.npz"),
-        ("SimCLR Domain ep200 (Etiketsiz)", runs_root / "simclr_domain" / "test_embeddings.npz"),
-        ("Scratch (100pct, seed=42)", runs_root / "scratch" / "100pct" / "seed_42" / "test_embeddings.npz"),
-        ("ImageNet Full FT (100pct, seed=42)", runs_root / "imagenet_full_ft" / "100pct" / "seed_42" / "test_embeddings.npz"),
-        ("SimCLR Domain Full FT (100pct, seed=42)", runs_root / "simclr_domain_full_ft" / "100pct" / "seed_42" / "test_embeddings.npz"),
-    ]
+    panels = (
+        [
+            ("IMAGENET1K_V1 Raw (Frozen)", runs_root / "imagenet_raw" / "test_embeddings.npz"),
+            ("SimCLR Standard ep200 (Unlabeled)", runs_root / "simclr_standard" / "test_embeddings.npz"),
+            ("SimCLR Domain ep200 (Unlabeled)", runs_root / "simclr_domain" / "test_embeddings.npz"),
+            ("Scratch (100pct, seed=42)", runs_root / "scratch" / "100pct" / "seed_42" / "test_embeddings.npz"),
+            ("ImageNet Full FT (100pct, seed=42)", runs_root / "imagenet_full_ft" / "100pct" / "seed_42" / "test_embeddings.npz"),
+            ("SimCLR Domain Full FT (100pct, seed=42)", runs_root / "simclr_domain_full_ft" / "100pct" / "seed_42" / "test_embeddings.npz"),
+        ]
+        if lang == "en"
+        else [
+            ("IMAGENET1K_V1 Ham (Donmus)", runs_root / "imagenet_raw" / "test_embeddings.npz"),
+            ("SimCLR Standard ep200 (Etiketsiz)", runs_root / "simclr_standard" / "test_embeddings.npz"),
+            ("SimCLR Domain ep200 (Etiketsiz)", runs_root / "simclr_domain" / "test_embeddings.npz"),
+            ("Scratch (100pct, seed=42)", runs_root / "scratch" / "100pct" / "seed_42" / "test_embeddings.npz"),
+            ("ImageNet Full FT (100pct, seed=42)", runs_root / "imagenet_full_ft" / "100pct" / "seed_42" / "test_embeddings.npz"),
+            ("SimCLR Domain Full FT (100pct, seed=42)", runs_root / "simclr_domain_full_ft" / "100pct" / "seed_42" / "test_embeddings.npz"),
+        ]
+    )
 
     cmap = plt.get_cmap("tab10")
     fig, axes = plt.subplots(2, 3, figsize=(19, 12), dpi=160)
@@ -186,12 +209,12 @@ def plot_embedding_comparison(runs_root: Path, out_path: Path) -> Dict[str, Dict
         frameon=True,
         fontsize=10,
     )
-    fig.suptitle(
-        "4.050 Test Goruntusu Temsil Uzaylari — t-SNE ve K-Means (k=10, L2-Normalize)",
-        fontsize=14,
-        fontweight="bold",
-        y=1.01,
+    suptitle = (
+        "4,050 Test Images Representation Spaces — t-SNE & K-Means (k=10, L2-Normalized)"
+        if lang == "en"
+        else "4.050 Test Goruntusu Temsil Uzaylari — t-SNE ve K-Means (k=10, L2-Normalize)"
     )
+    fig.suptitle(suptitle, fontsize=14, fontweight="bold", y=1.01)
     fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
@@ -199,8 +222,13 @@ def plot_embedding_comparison(runs_root: Path, out_path: Path) -> Dict[str, Dict
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate benchmark and t-SNE comparison plots")
+    parser.add_argument("--outputs_dir", type=str, default="./outputs")
+    parser.add_argument("--lang", type=str, default="tr", choices=["tr", "en"])
+    args = parser.parse_args()
+
     runs_root = Path("./runs")
-    outputs_dir = Path("./outputs")
+    outputs_dir = Path(args.outputs_dir)
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
     rows = load_all_summaries(runs_root)
@@ -216,10 +244,10 @@ def main() -> None:
         writer.writerows(rows)
 
     bench_path = outputs_dir / "final_benchmark_curves.png"
-    plot_benchmark_curves(rows, bench_path)
+    plot_benchmark_curves(rows, bench_path, lang=args.lang)
 
     tsne_path = outputs_dir / "final_embedding_tsne_comparison.png"
-    emb_metrics = plot_embedding_comparison(runs_root, tsne_path)
+    emb_metrics = plot_embedding_comparison(runs_root, tsne_path, lang=args.lang)
 
     with (outputs_dir / "final_embedding_metrics.json").open("w", encoding="utf-8") as f:
         json.dump(emb_metrics, f, indent=2)

@@ -6,6 +6,7 @@ the 18,900 Train images (without modifying any dataset or split files).
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from collections import defaultdict
@@ -179,6 +180,7 @@ def plot_scatter_by_label(
     ylabel: str,
     out_path: Path,
     centroids: np.ndarray | None = None,
+    centroids_label: str = "K-Means Centroids",
 ) -> None:
     """Save a crisp 2D scatter plot colored by discrete labels."""
     cmap = plt.get_cmap("tab10")
@@ -203,7 +205,7 @@ def plot_scatter_by_label(
             c="black",
             edgecolors="white",
             linewidths=0.8,
-            label="K-Means Merkezleri",
+            label=centroids_label,
             zorder=5,
         )
     ax.set_title(title, fontsize=13, fontweight="bold", pad=12)
@@ -232,6 +234,7 @@ def plot_kmeans_summary(
     classes: List[str],
     metrics: Dict[str, float],
     out_path: Path,
+    lang: str = "tr",
 ) -> None:
     """Save 3-panel K-Means clustering visualization (PCA, t-SNE, Cluster-vs-Class Heatmap)."""
     cmap = plt.get_cmap("tab10")
@@ -260,7 +263,11 @@ def plot_kmeans_summary(
         linewidths=0.8,
         zorder=5,
     )
-    ax0.set_title("K-Means (k=10) - PCA 2D (Train: 18.900)", fontsize=11, fontweight="bold")
+    ax0.set_title(
+        "K-Means (k=10) - PCA 2D (Train: 18,900)" if lang == "en" else "K-Means (k=10) - PCA 2D (Train: 18.900)",
+        fontsize=11,
+        fontweight="bold",
+    )
     ax0.set_xlabel("PC1")
     ax0.set_ylabel("PC2")
     ax0.grid(True, linestyle="--", alpha=0.25)
@@ -279,7 +286,11 @@ def plot_kmeans_summary(
             label=f"C{k}",
             edgecolors="none",
         )
-    ax1.set_title("K-Means (k=10) - t-SNE 2D (Train orneklem: 5.000)", fontsize=11, fontweight="bold")
+    ax1.set_title(
+        "K-Means (k=10) - t-SNE 2D (Train sample: 5,000)" if lang == "en" else "K-Means (k=10) - t-SNE 2D (Train orneklem: 5.000)",
+        fontsize=11,
+        fontweight="bold",
+    )
     ax1.set_xlabel("t-SNE 1")
     ax1.set_ylabel("t-SNE 2")
     ax1.grid(True, linestyle="--", alpha=0.25)
@@ -293,7 +304,11 @@ def plot_kmeans_summary(
     norm_mat = contingency / row_sums
 
     im = ax2.imshow(norm_mat, cmap="Blues", aspect="auto", vmin=0.0, vmax=1.0)
-    ax2.set_title("Kume vs Gercek Sinif Orani (Satir Normalize)", fontsize=11, fontweight="bold")
+    ax2.set_title(
+        "Cluster vs. True Class Proportion (Row-Normalized)" if lang == "en" else "Kume vs Gercek Sinif Orani (Satir Normalize)",
+        fontsize=11,
+        fontweight="bold",
+    )
     ax2.set_xticks(range(10))
     ax2.set_xticklabels(classes, rotation=45, ha="right", fontsize=8)
     ax2.set_yticks(range(10))
@@ -306,8 +321,13 @@ def plot_kmeans_summary(
                 ax2.text(c, r, f"{val:.2f}", ha="center", va="center", color=color, fontsize=7.5)
     fig.colorbar(im, ax=ax2, fraction=0.046, pad=0.04)
 
+    suptitle_prefix = (
+        "EuroSAT Train K-Means Clustering (k=10, on PCA-50)"
+        if lang == "en"
+        else "EuroSAT Train K-Means Clustering (k=10, PCA-50 uzerinde)"
+    )
     fig.suptitle(
-        f"EuroSAT Train K-Means Clustering (k=10, PCA-50 uzerinde) | "
+        f"{suptitle_prefix} | "
         f"Silhouette: {metrics['silhouette']:.4f} | ARI: {metrics['ari']:.4f} | NMI: {metrics['nmi']:.4f}",
         fontsize=13,
         fontweight="bold",
@@ -319,7 +339,13 @@ def plot_kmeans_summary(
 
 
 def main() -> None:
-    outputs_dir = Path("./outputs")
+    parser = argparse.ArgumentParser(description="EuroSAT EDA, quality checks, and clustering plots")
+    parser.add_argument("--outputs_dir", type=str, default="./outputs")
+    parser.add_argument("--lang", type=str, default="tr", choices=["tr", "en"])
+    parser.add_argument("--plots_only", action="store_true")
+    args = parser.parse_args()
+
+    outputs_dir = Path(args.outputs_dir)
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
     with Path("./splits/eurosat_splits.json").open("r", encoding="utf-8") as f:
@@ -340,26 +366,28 @@ def main() -> None:
     dataset = EuroSAT(root="./data", download=False)
     classes = dataset.classes
 
-    print("=== 1. Veri Kalite ve Duplicate Kontrolleri (27.000 goruntu) ===")
-    quality_report = run_quality_and_duplicate_checks(dataset, split_membership)
-    print(f"Diskteki dosya sayisi       : {quality_report['total_disk_files']}")
-    print(f"Dataset indeks sayisi       : {quality_report['total_indexed_samples']}")
-    print(f"Indekslenmemis dosya        : {quality_report['unindexed_files_count']}")
-    print(f"Bozuk / okunamayan dosya    : {quality_report['corrupted_files_count']}")
-    print(f"Eksik / hatali etiket       : {quality_report['invalid_labels_count']}")
-    print(f"Beklenmeyen boyut           : {quality_report['unexpected_shapes_count']}")
-    print(
-        f"Ham dosya duplicate grubu   : {quality_report['raw_duplicate_groups_count']} "
-        f"(fazla kopya: {quality_report['raw_duplicate_extra_files']})"
-    )
-    print(
-        f"Piksel-birebir duplicate    : {quality_report['pixel_duplicate_groups_count']} "
-        f"(fazla kopya: {quality_report['pixel_duplicate_extra_files']})"
-    )
-    if quality_report["pixel_duplicate_examples"]:
-        print("Ornek pixel-duplicate gruplari:")
-        for ex in quality_report["pixel_duplicate_examples"][:5]:
-            print(f"  - count={ex['count']}, splits={ex['splits']}, classes={ex['classes']}")
+    quality_report = {}
+    if not args.plots_only:
+        print("=== 1. Veri Kalite ve Duplicate Kontrolleri (27.000 goruntu) ===")
+        quality_report = run_quality_and_duplicate_checks(dataset, split_membership)
+        print(f"Diskteki dosya sayisi       : {quality_report['total_disk_files']}")
+        print(f"Dataset indeks sayisi       : {quality_report['total_indexed_samples']}")
+        print(f"Indekslenmemis dosya        : {quality_report['unindexed_files_count']}")
+        print(f"Bozuk / okunamayan dosya    : {quality_report['corrupted_files_count']}")
+        print(f"Eksik / hatali etiket       : {quality_report['invalid_labels_count']}")
+        print(f"Beklenmeyen boyut           : {quality_report['unexpected_shapes_count']}")
+        print(
+            f"Ham dosya duplicate grubu   : {quality_report['raw_duplicate_groups_count']} "
+            f"(fazla kopya: {quality_report['raw_duplicate_extra_files']})"
+        )
+        print(
+            f"Piksel-birebir duplicate    : {quality_report['pixel_duplicate_groups_count']} "
+            f"(fazla kopya: {quality_report['pixel_duplicate_extra_files']})"
+        )
+        if quality_report["pixel_duplicate_examples"]:
+            print("Ornek pixel-duplicate gruplari:")
+            for ex in quality_report["pixel_duplicate_examples"][:5]:
+                print(f"  - count={ex['count']}, splits={ex['splits']}, classes={ex['classes']}")
 
     print("\n=== 2. Train-Only Piksel Mean & Median (18.900 Train goruntusu) ===")
     train_flat, train_labels, stats = load_train_images_and_stats(dataset, train_indices)
@@ -412,9 +440,9 @@ def main() -> None:
         coords=pca_2d,
         labels=train_labels,
         label_names=classes,
-        title="EuroSAT Train PCA Gorsellestirmesi (18.900 Goruntu)",
-        xlabel=f"PC1 ({var_pc1:.2f}% varyans)",
-        ylabel=f"PC2 ({var_pc2:.2f}% varyans)",
+        title="EuroSAT Train PCA Visualization (18,900 Images)" if args.lang == "en" else "EuroSAT Train PCA Gorsellestirmesi (18.900 Goruntu)",
+        xlabel=f"PC1 ({var_pc1:.2f}% variance)" if args.lang == "en" else f"PC1 ({var_pc1:.2f}% varyans)",
+        ylabel=f"PC2 ({var_pc2:.2f}% variance)" if args.lang == "en" else f"PC2 ({var_pc2:.2f}% varyans)",
         out_path=pca_path,
     )
 
@@ -422,9 +450,9 @@ def main() -> None:
         coords=tsne_2d,
         labels=train_labels[tsne_idx],
         label_names=classes,
-        title="EuroSAT Train t-SNE Gorsellestirmesi (Stratified 5.000 Train Ornegi)",
-        xlabel="t-SNE Boyut 1",
-        ylabel="t-SNE Boyut 2",
+        title="EuroSAT Train t-SNE Visualization (Stratified 5,000 Train Samples)" if args.lang == "en" else "EuroSAT Train t-SNE Gorsellestirmesi (Stratified 5.000 Train Ornegi)",
+        xlabel="t-SNE Dimension 1" if args.lang == "en" else "t-SNE Boyut 1",
+        ylabel="t-SNE Dimension 2" if args.lang == "en" else "t-SNE Boyut 2",
         out_path=tsne_path,
     )
 
@@ -438,34 +466,36 @@ def main() -> None:
         classes=classes,
         metrics={"silhouette": sil, "ari": ari, "nmi": nmi},
         out_path=kmeans_path,
+        lang=args.lang,
     )
 
-    full_report = {
-        "quality_and_duplicates": quality_report,
-        "train_stats": stats,
-        "pca": {
-            "pc1_explained_variance_pct": round(var_pc1, 4),
-            "pc2_explained_variance_pct": round(var_pc2, 4),
-            "top50_explained_variance_pct": round(var_50, 4),
-        },
-        "kmeans": {
-            "n_clusters": 10,
-            "silhouette_score_5000": round(sil, 4),
-            "adjusted_rand_index": round(ari, 4),
-            "normalized_mutual_info": round(nmi, 4),
-        },
-        "tsne": {
-            "train_stratified_samples": 5000,
-            "perplexity": 30,
-        },
-        "outputs": {
-            "pca_plot": str(pca_path.resolve()),
-            "tsne_plot": str(tsne_path.resolve()),
-            "kmeans_plot": str(kmeans_path.resolve()),
-        },
-    }
-    with (outputs_dir / "eda_quality_report.json").open("w", encoding="utf-8") as f:
-        json.dump(full_report, f, indent=2)
+    if not args.plots_only:
+        full_report = {
+            "quality_and_duplicates": quality_report,
+            "train_stats": stats,
+            "pca": {
+                "pc1_explained_variance_pct": round(var_pc1, 4),
+                "pc2_explained_variance_pct": round(var_pc2, 4),
+                "top50_explained_variance_pct": round(var_50, 4),
+            },
+            "kmeans": {
+                "n_clusters": 10,
+                "silhouette_score_5000": round(sil, 4),
+                "adjusted_rand_index": round(ari, 4),
+                "normalized_mutual_info": round(nmi, 4),
+            },
+            "tsne": {
+                "train_stratified_samples": 5000,
+                "perplexity": 30,
+            },
+            "outputs": {
+                "pca_plot": str(pca_path.resolve()),
+                "tsne_plot": str(tsne_path.resolve()),
+                "kmeans_plot": str(kmeans_path.resolve()),
+            },
+        }
+        with (outputs_dir / "eda_quality_report.json").open("w", encoding="utf-8") as f:
+            json.dump(full_report, f, indent=2)
 
     print("\nKaydedilen ciktilar:")
     print(f"  - {pca_path.resolve()}")

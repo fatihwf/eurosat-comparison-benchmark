@@ -38,13 +38,13 @@ All models share the exact same `torchvision.models.resnet18` architecture (`7×
 ## Visual Summary
 
 ### Label Efficiency Scaling
-![Benchmark Scaling Curves](outputs/final_benchmark_curves.png)
+![Benchmark Scaling Curves](outputs/english/final_benchmark_curves.png)
 
 ### SimCLR Pretraining Convergence (200 Epochs)
-![SimCLR Pretraining](outputs/simclr_pretrain_curves.png)
+![SimCLR Pretraining](outputs/english/simclr_pretrain_curves.png)
 
 ### Test Set Representation Spaces (t-SNE & K-Means)
-![Test t-SNE Comparison](outputs/final_embedding_tsne_comparison.png)
+![Test t-SNE Comparison](outputs/english/final_embedding_tsne_comparison.png)
 
 ---
 
@@ -64,7 +64,8 @@ All models share the exact same `torchvision.models.resnet18` architecture (`7×
 │   ├── eurosat_splits.json          # Exact indices, nested seed subsets, train-only RGB mean/std
 │   └── summary.json                 # Split & leakage verification summary
 ├── runs/                            # Tracked JSON metrics & CSV summaries (checkpoints gitignored)
-├── outputs/                         # All generated figures, summary CSV, and JSON reports
+├── outputs/                         # Turkish figures, summary CSV, and JSON reports
+│   └── english/                     # English figures, summary CSV, and JSON reports
 ├── logs/                            # Execution logs for all experimental runs
 ├── requirements.txt
 └── .gitignore
@@ -109,9 +110,10 @@ All models share the exact same `torchvision.models.resnet18` architecture (`7×
    python src/train_downstream.py --mode full_ft --weights_source checkpoint --checkpoint_path ./runs/simclr_domain/simclr_domain_ep200.pt --run_name simclr_domain_full_ft --norm_stats train --img_size 128 --epochs_per_regime 100 80 60 60
    ```
 
-6. **Generate plots & final summary:**
+6. **Generate English plots & final summary:**
    ```bash
-   python src/analyze_ssl_reps.py
-   python src/plot_learning_curves.py --run_names scratch imagenet_linear_probe imagenet_partial_ft imagenet_full_ft simclr_standard_lp simclr_domain_lp simclr_domain_partial_ft simclr_domain_full_ft
-   python src/generate_final_comparison.py
+   python src/eda_and_quality.py --lang en --outputs_dir ./outputs/english --plots_only
+   python src/analyze_ssl_reps.py --lang en --outputs_dir ./outputs/english
+   python src/plot_learning_curves.py --lang en --outputs_dir ./outputs/english --run_names scratch imagenet_linear_probe imagenet_partial_ft imagenet_full_ft simclr_standard_lp simclr_domain_lp simclr_domain_partial_ft simclr_domain_full_ft
+   python src/generate_final_comparison.py --lang en --outputs_dir ./outputs/english
    ```
