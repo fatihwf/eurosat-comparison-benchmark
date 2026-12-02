@@ -1,0 +1,32 @@
+{
+  "IMAGENET1K_V1 Ham (Donmus)": {
+    "silhouette": 0.099,
+    "ari": 0.4925,
+    "nmi": 0.5859
+  },
+  "SimCLR Standard ep200 (Etiketsiz)": {
+    "silhouette": 0.1739,
+    "ari": 0.7526,
+    "nmi": 0.7848
+  },
+  "SimCLR Domain ep200 (Etiketsiz)": {
+    "silhouette": 0.1329,
+    "ari": 0.5582,
+    "nmi": 0.6668
+  },
+  "Scratch (100pct, seed=42)": {
+    "silhouette": 0.4079,
+    "ari": 0.9381,
+    "nmi": 0.9308
+  },
+  "ImageNet Full FT (100pct, seed=42)": {
+    "silhouette": 0.4319,
+    "ari": 0.9686,
+    "nmi": 0.9628
+  },
+  "SimCLR Domain Full FT (100pct, seed=42)": {
+    "silhouette": 0.2244,
+    "ari": 0.9294,
+    "nmi": 0.9255
+  }
+}

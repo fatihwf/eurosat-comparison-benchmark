@@ -1,0 +1,33 @@
+run_name,display_name,regime,num_train_samples,num_seeds,test_acc_mean_pct,test_acc_std_pct,test_macro_f1_mean_pct,test_macro_f1_std_pct,acc_mean_std,macro_f1_mean_std
+scratch,Scratch (ResNet-18),1pct,189,3,74.9054,1.2738,73.8069,1.2973,74.91 ± 1.27,73.81 ± 1.30
+scratch,Scratch (ResNet-18),5pct,945,3,89.1852,0.7066,88.8087,0.7737,89.19 ± 0.71,88.81 ± 0.77
+scratch,Scratch (ResNet-18),20pct,3780,3,95.2263,0.4569,95.1032,0.4636,95.23 ± 0.46,95.10 ± 0.46
+scratch,Scratch (ResNet-18),100pct,18900,3,97.9753,0.1132,97.9257,0.1054,97.98 ± 0.11,97.93 ± 0.11
+imagenet_linear_probe,ImageNet Linear Probe,1pct,189,3,85.1523,0.7809,84.6353,0.689,85.15 ± 0.78,84.64 ± 0.69
+imagenet_linear_probe,ImageNet Linear Probe,5pct,945,3,90.535,0.2227,90.1541,0.2341,90.53 ± 0.22,90.15 ± 0.23
+imagenet_linear_probe,ImageNet Linear Probe,20pct,3780,3,92.3045,0.3371,91.9788,0.3698,92.30 ± 0.34,91.98 ± 0.37
+imagenet_linear_probe,ImageNet Linear Probe,100pct,18900,3,93.679,0.1307,93.3804,0.1201,93.68 ± 0.13,93.38 ± 0.12
+imagenet_partial_ft,ImageNet Partial FT (layer4+fc),1pct,189,3,90.0082,0.7751,89.5878,0.6936,90.01 ± 0.78,89.59 ± 0.69
+imagenet_partial_ft,ImageNet Partial FT (layer4+fc),5pct,945,3,95.0535,0.257,94.8594,0.2819,95.05 ± 0.26,94.86 ± 0.28
+imagenet_partial_ft,ImageNet Partial FT (layer4+fc),20pct,3780,3,96.5844,0.3598,96.4568,0.3491,96.58 ± 0.36,96.46 ± 0.35
+imagenet_partial_ft,ImageNet Partial FT (layer4+fc),100pct,18900,3,97.8354,0.0621,97.7408,0.0599,97.84 ± 0.06,97.74 ± 0.06
+imagenet_full_ft,ImageNet Full FT,1pct,189,3,90.8148,0.556,90.423,0.6257,90.81 ± 0.56,90.42 ± 0.63
+imagenet_full_ft,ImageNet Full FT,5pct,945,3,96.1399,0.1918,96.0232,0.2057,96.14 ± 0.19,96.02 ± 0.21
+imagenet_full_ft,ImageNet Full FT,20pct,3780,3,97.4486,0.1508,97.3698,0.1554,97.45 ± 0.15,97.37 ± 0.16
+imagenet_full_ft,ImageNet Full FT,100pct,18900,3,98.6996,0.0621,98.6655,0.0667,98.70 ± 0.06,98.67 ± 0.07
+simclr_standard_lp,SimCLR Standard LP,1pct,189,3,89.9506,0.2355,89.6395,0.2137,89.95 ± 0.24,89.64 ± 0.21
+simclr_standard_lp,SimCLR Standard LP,5pct,945,3,92.6255,0.3459,92.4175,0.3638,92.63 ± 0.35,92.42 ± 0.36
+simclr_standard_lp,SimCLR Standard LP,20pct,3780,3,93.4321,0.1306,93.2754,0.1245,93.43 ± 0.13,93.28 ± 0.12
+simclr_standard_lp,SimCLR Standard LP,100pct,18900,3,94.3704,0.1307,94.2349,0.1342,94.37 ± 0.13,94.23 ± 0.13
+simclr_domain_lp,SimCLR Domain LP,1pct,189,3,88.8066,0.4447,88.5348,0.4072,88.81 ± 0.44,88.53 ± 0.41
+simclr_domain_lp,SimCLR Domain LP,5pct,945,3,92.7407,0.4994,92.5406,0.5028,92.74 ± 0.50,92.54 ± 0.50
+simclr_domain_lp,SimCLR Domain LP,20pct,3780,3,93.8765,0.1076,93.7169,0.1112,93.88 ± 0.11,93.72 ± 0.11
+simclr_domain_lp,SimCLR Domain LP,100pct,18900,3,95.0946,0.2157,94.9186,0.2276,95.09 ± 0.22,94.92 ± 0.23
+simclr_domain_partial_ft,SimCLR Domain Partial FT,1pct,189,3,88.2058,0.4589,87.9754,0.4374,88.21 ± 0.46,87.98 ± 0.44
+simclr_domain_partial_ft,SimCLR Domain Partial FT,5pct,945,3,92.7407,0.1131,92.5377,0.1573,92.74 ± 0.11,92.54 ± 0.16
+simclr_domain_partial_ft,SimCLR Domain Partial FT,20pct,3780,3,94.4938,0.2469,94.3569,0.2688,94.49 ± 0.25,94.36 ± 0.27
+simclr_domain_partial_ft,SimCLR Domain Partial FT,100pct,18900,3,96.5844,0.0755,96.4531,0.0869,96.58 ± 0.08,96.45 ± 0.09
+simclr_domain_full_ft,SimCLR Domain Full FT,1pct,189,3,89.9424,0.8242,89.6503,0.8963,89.94 ± 0.82,89.65 ± 0.90
+simclr_domain_full_ft,SimCLR Domain Full FT,5pct,945,3,94.1235,0.4492,93.9607,0.4591,94.12 ± 0.45,93.96 ± 0.46
+simclr_domain_full_ft,SimCLR Domain Full FT,20pct,3780,3,96.1399,0.1587,96.0095,0.1744,96.14 ± 0.16,96.01 ± 0.17
+simclr_domain_full_ft,SimCLR Domain Full FT,100pct,18900,3,97.893,0.1028,97.8274,0.1034,97.89 ± 0.10,97.83 ± 0.10

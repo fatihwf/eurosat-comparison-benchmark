@@ -1,0 +1,203 @@
+{
+  "dataset": "EuroSAT",
+  "num_samples": 27000,
+  "split_sizes": {
+    "train": 18900,
+    "val": 4050,
+    "test": 4050
+  },
+  "main_split_seed": 42,
+  "subset_seeds": [
+    42,
+    123,
+    999
+  ],
+  "train_channel_mean": [
+    0.343901,
+    0.379954,
+    0.407549
+  ],
+  "train_channel_std": [
+    0.202425,
+    0.136683,
+    0.115408
+  ],
+  "main_class_counts": {
+    "train": {
+      "AnnualCrop": 2100,
+      "Forest": 2100,
+      "HerbaceousVegetation": 2100,
+      "Highway": 1750,
+      "Industrial": 1750,
+      "Pasture": 1400,
+      "PermanentCrop": 1750,
+      "Residential": 2100,
+      "River": 1750,
+      "SeaLake": 2100
+    },
+    "val": {
+      "AnnualCrop": 450,
+      "Forest": 450,
+      "HerbaceousVegetation": 450,
+      "Highway": 375,
+      "Industrial": 375,
+      "Pasture": 300,
+      "PermanentCrop": 375,
+      "Residential": 450,
+      "River": 375,
+      "SeaLake": 450
+    },
+    "test": {
+      "AnnualCrop": 450,
+      "Forest": 450,
+      "HerbaceousVegetation": 450,
+      "Highway": 375,
+      "Industrial": 375,
+      "Pasture": 300,
+      "PermanentCrop": 375,
+      "Residential": 450,
+      "River": 375,
+      "SeaLake": 450
+    }
+  },
+  "subset_sizes": {
+    "42": {
+      "1pct": 189,
+      "5pct": 945,
+      "20pct": 3780
+    },
+    "123": {
+      "1pct": 189,
+      "5pct": 945,
+      "20pct": 3780
+    },
+    "999": {
+      "1pct": 189,
+      "5pct": 945,
+      "20pct": 3780
+    }
+  },
+  "subset_class_counts": {
+    "42": {
+      "1pct": {
+        "AnnualCrop": 21,
+        "Forest": 21,
+        "HerbaceousVegetation": 21,
+        "Highway": 17,
+        "Industrial": 18,
+        "Pasture": 14,
+        "PermanentCrop": 17,
+        "Residential": 21,
+        "River": 18,
+        "SeaLake": 21
+      },
+      "5pct": {
+        "AnnualCrop": 105,
+        "Forest": 105,
+        "HerbaceousVegetation": 105,
+        "Highway": 87,
+        "Industrial": 88,
+        "Pasture": 70,
+        "PermanentCrop": 87,
+        "Residential": 105,
+        "River": 88,
+        "SeaLake": 105
+      },
+      "20pct": {
+        "AnnualCrop": 420,
+        "Forest": 420,
+        "HerbaceousVegetation": 420,
+        "Highway": 350,
+        "Industrial": 350,
+        "Pasture": 280,
+        "PermanentCrop": 350,
+        "Residential": 420,
+        "River": 350,
+        "SeaLake": 420
+      }
+    },
+    "123": {
+      "1pct": {
+        "AnnualCrop": 21,
+        "Forest": 21,
+        "HerbaceousVegetation": 21,
+        "Highway": 18,
+        "Industrial": 17,
+        "Pasture": 14,
+        "PermanentCrop": 17,
+        "Residential": 21,
+        "River": 18,
+        "SeaLake": 21
+      },
+      "5pct": {
+        "AnnualCrop": 105,
+        "Forest": 105,
+        "HerbaceousVegetation": 105,
+        "Highway": 88,
+        "Industrial": 87,
+        "Pasture": 70,
+        "PermanentCrop": 87,
+        "Residential": 105,
+        "River": 88,
+        "SeaLake": 105
+      },
+      "20pct": {
+        "AnnualCrop": 420,
+        "Forest": 420,
+        "HerbaceousVegetation": 420,
+        "Highway": 350,
+        "Industrial": 350,
+        "Pasture": 280,
+        "PermanentCrop": 350,
+        "Residential": 420,
+        "River": 350,
+        "SeaLake": 420
+      }
+    },
+    "999": {
+      "1pct": {
+        "AnnualCrop": 21,
+        "Forest": 21,
+        "HerbaceousVegetation": 21,
+        "Highway": 17,
+        "Industrial": 18,
+        "Pasture": 14,
+        "PermanentCrop": 18,
+        "Residential": 21,
+        "River": 17,
+        "SeaLake": 21
+      },
+      "5pct": {
+        "AnnualCrop": 105,
+        "Forest": 105,
+        "HerbaceousVegetation": 105,
+        "Highway": 87,
+        "Industrial": 88,
+        "Pasture": 70,
+        "PermanentCrop": 88,
+        "Residential": 105,
+        "River": 87,
+        "SeaLake": 105
+      },
+      "20pct": {
+        "AnnualCrop": 420,
+        "Forest": 420,
+        "HerbaceousVegetation": 420,
+        "Highway": 350,
+        "Industrial": 350,
+        "Pasture": 280,
+        "PermanentCrop": 350,
+        "Residential": 420,
+        "River": 350,
+        "SeaLake": 420
+      }
+    }
+  },
+  "leakage_checks": {
+    "train_val_disjoint": true,
+    "train_test_disjoint": true,
+    "val_test_disjoint": true,
+    "stats_computed_on": "train_only (18,900)",
+    "nested_subsets_verified": true
+  }
+}

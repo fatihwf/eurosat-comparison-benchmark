@@ -1,0 +1,94 @@
+Device: cuda (NVIDIA GeForce RTX 5070 Ti)
+Normalization: train | mean=[0.343901, 0.379954, 0.407549] | std=[0.202425, 0.136683, 0.115408]
+Preloaded 27000 RGB images + cached Val/Test tensors in 9.92s
+
+[Start] mode=linear_probe (checkpoint) | regime=1pct (n=189) | seed=42 | bs=16 | drop_last=False | epochs=80 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/80 | lr=6.00e-04 | tr_loss=2.2861 tr_acc=18.52% | val_loss=1.9615 val_acc=33.95% val_F1=31.21%
+  Epoch  25/80 | lr=2.50e-03 | tr_loss=0.0356 tr_acc=100.00% | val_loss=0.3329 val_acc=89.33% val_F1=88.97%
+  Epoch  50/80 | lr=1.04e-03 | tr_loss=0.0206 tr_acc=100.00% | val_loss=0.3378 val_acc=89.53% val_F1=89.19%
+  Epoch  75/80 | lr=3.38e-05 | tr_loss=0.0156 tr_acc=100.00% | val_loss=0.3507 val_acc=89.28% val_F1=88.91%
+  Epoch  80/80 | lr=1.00e-06 | tr_loss=0.0149 tr_acc=100.00% | val_loss=0.3506 val_acc=89.28% val_F1=88.91%
+[Done] 1pct/seed_42 in 35.4s | best_ep=10 (val_F1=89.38%) | TEST Acc=89.80% | TEST Macro-F1=89.52%
+
+[Start] mode=linear_probe (checkpoint) | regime=1pct (n=189) | seed=123 | bs=16 | drop_last=False | epochs=80 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/80 | lr=6.00e-04 | tr_loss=2.0951 tr_acc=29.10% | val_loss=1.7332 val_acc=53.95% val_F1=48.43%
+  Epoch  25/80 | lr=2.50e-03 | tr_loss=0.0568 tr_acc=99.47% | val_loss=0.3289 val_acc=89.41% val_F1=89.16%
+  Epoch  50/80 | lr=1.04e-03 | tr_loss=0.0281 tr_acc=100.00% | val_loss=0.3582 val_acc=89.38% val_F1=89.12%
+  Epoch  75/80 | lr=3.38e-05 | tr_loss=0.0231 tr_acc=100.00% | val_loss=0.3609 val_acc=89.28% val_F1=89.04%
+  Epoch  80/80 | lr=1.00e-06 | tr_loss=0.0221 tr_acc=100.00% | val_loss=0.3609 val_acc=89.28% val_F1=89.04%
+[Done] 1pct/seed_123 in 31.6s | best_ep=7 (val_F1=90.08%) | TEST Acc=90.22% | TEST Macro-F1=89.89%
+
+[Start] mode=linear_probe (checkpoint) | regime=1pct (n=189) | seed=999 | bs=16 | drop_last=False | epochs=80 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/80 | lr=6.00e-04 | tr_loss=2.0312 tr_acc=29.63% | val_loss=1.7174 val_acc=56.94% val_F1=54.13%
+  Epoch  25/80 | lr=2.50e-03 | tr_loss=0.0384 tr_acc=100.00% | val_loss=0.3699 val_acc=88.54% val_F1=88.40%
+  Epoch  50/80 | lr=1.04e-03 | tr_loss=0.0202 tr_acc=100.00% | val_loss=0.3787 val_acc=88.77% val_F1=88.59%
+  Epoch  75/80 | lr=3.38e-05 | tr_loss=0.0216 tr_acc=100.00% | val_loss=0.3839 val_acc=88.84% val_F1=88.66%
+  Epoch  80/80 | lr=1.00e-06 | tr_loss=0.0141 tr_acc=100.00% | val_loss=0.3840 val_acc=88.79% val_F1=88.61%
+[Done] 1pct/seed_999 in 34.2s | best_ep=7 (val_F1=90.17%) | TEST Acc=89.83% | TEST Macro-F1=89.51%
+
+[Start] mode=linear_probe (checkpoint) | regime=5pct (n=945) | seed=42 | bs=32 | drop_last=False | epochs=60 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/60 | lr=6.00e-04 | tr_loss=1.7636 tr_acc=48.15% | val_loss=1.0851 val_acc=83.43% val_F1=82.45%
+  Epoch  25/60 | lr=2.12e-03 | tr_loss=0.0826 tr_acc=97.46% | val_loss=0.2414 val_acc=92.10% val_F1=91.91%
+  Epoch  50/60 | lr=2.39e-04 | tr_loss=0.0620 tr_acc=98.10% | val_loss=0.2523 val_acc=91.85% val_F1=91.66%
+  Epoch  60/60 | lr=1.00e-06 | tr_loss=0.0535 tr_acc=98.73% | val_loss=0.2518 val_acc=91.80% val_F1=91.60%
+[Done] 5pct/seed_42 in 58.5s | best_ep=14 (val_F1=92.16%) | TEST Acc=92.52% | TEST Macro-F1=92.33%
+
+[Start] mode=linear_probe (checkpoint) | regime=5pct (n=945) | seed=123 | bs=32 | drop_last=False | epochs=60 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/60 | lr=6.00e-04 | tr_loss=1.6107 tr_acc=58.62% | val_loss=0.9689 val_acc=86.62% val_F1=85.96%
+  Epoch  25/60 | lr=2.12e-03 | tr_loss=0.1107 tr_acc=96.83% | val_loss=0.2654 val_acc=91.14% val_F1=91.00%
+  Epoch  50/60 | lr=2.39e-04 | tr_loss=0.0723 tr_acc=98.20% | val_loss=0.2647 val_acc=91.38% val_F1=91.20%
+  Epoch  60/60 | lr=1.00e-06 | tr_loss=0.0669 tr_acc=98.31% | val_loss=0.2639 val_acc=91.41% val_F1=91.24%
+[Done] 5pct/seed_123 in 58.3s | best_ep=12 (val_F1=92.10%) | TEST Acc=92.35% | TEST Macro-F1=92.11%
+
+[Start] mode=linear_probe (checkpoint) | regime=5pct (n=945) | seed=999 | bs=32 | drop_last=False | epochs=60 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/60 | lr=6.00e-04 | tr_loss=1.5700 tr_acc=61.27% | val_loss=0.9592 val_acc=85.80% val_F1=85.22%
+  Epoch  25/60 | lr=2.12e-03 | tr_loss=0.0901 tr_acc=97.46% | val_loss=0.2523 val_acc=91.73% val_F1=91.53%
+  Epoch  50/60 | lr=2.39e-04 | tr_loss=0.0684 tr_acc=98.20% | val_loss=0.2595 val_acc=92.05% val_F1=91.87%
+  Epoch  60/60 | lr=1.00e-06 | tr_loss=0.0638 tr_acc=98.41% | val_loss=0.2594 val_acc=92.00% val_F1=91.81%
+[Done] 5pct/seed_999 in 57.1s | best_ep=12 (val_F1=92.26%) | TEST Acc=93.01% | TEST Macro-F1=92.82%
+
+[Start] mode=linear_probe (checkpoint) | regime=20pct (n=3780) | seed=42 | bs=64 | drop_last=True | epochs=50 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/50 | lr=6.00e-04 | tr_loss=1.1903 tr_acc=71.74% | val_loss=0.5318 val_acc=90.05% val_F1=89.73%
+  Epoch  25/50 | lr=1.76e-03 | tr_loss=0.1208 tr_acc=95.90% | val_loss=0.2057 val_acc=93.09% val_F1=92.93%
+  Epoch  50/50 | lr=1.00e-06 | tr_loss=0.0985 tr_acc=96.69% | val_loss=0.2034 val_acc=93.16% val_F1=92.99%
+[Done] 20pct/seed_42 in 65.1s | best_ep=16 (val_F1=93.21%) | TEST Acc=93.38% | TEST Macro-F1=93.22%
+
+[Start] mode=linear_probe (checkpoint) | regime=20pct (n=3780) | seed=123 | bs=64 | drop_last=True | epochs=50 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/50 | lr=6.00e-04 | tr_loss=1.0950 tr_acc=75.32% | val_loss=0.5043 val_acc=90.15% val_F1=89.80%
+  Epoch  25/50 | lr=1.76e-03 | tr_loss=0.1388 tr_acc=95.37% | val_loss=0.2233 val_acc=92.47% val_F1=92.26%
+  Epoch  50/50 | lr=1.00e-06 | tr_loss=0.1109 tr_acc=96.08% | val_loss=0.2152 val_acc=93.09% val_F1=92.92%
+[Done] 20pct/seed_123 in 64.4s | best_ep=30 (val_F1=93.25%) | TEST Acc=93.33% | TEST Macro-F1=93.19%
+
+[Start] mode=linear_probe (checkpoint) | regime=20pct (n=3780) | seed=999 | bs=64 | drop_last=True | epochs=50 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/50 | lr=6.00e-04 | tr_loss=1.0724 tr_acc=76.62% | val_loss=0.5019 val_acc=90.67% val_F1=90.37%
+  Epoch  25/50 | lr=1.76e-03 | tr_loss=0.1375 tr_acc=95.13% | val_loss=0.2198 val_acc=92.57% val_F1=92.42%
+  Epoch  50/50 | lr=1.00e-06 | tr_loss=0.1044 tr_acc=96.29% | val_loss=0.2001 val_acc=93.31% val_F1=93.13%
+[Done] 20pct/seed_999 in 68.8s | best_ep=40 (val_F1=93.22%) | TEST Acc=93.58% | TEST Macro-F1=93.42%
+
+[Start] mode=linear_probe (checkpoint) | regime=100pct (n=18900) | seed=42 | bs=128 | drop_last=False | epochs=50 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/50 | lr=6.00e-04 | tr_loss=0.6768 tr_acc=83.94% | val_loss=0.3014 val_acc=92.05% val_F1=91.92%
+  Epoch  25/50 | lr=1.76e-03 | tr_loss=0.1408 tr_acc=95.16% | val_loss=0.1813 val_acc=93.70% val_F1=93.54%
+  Epoch  50/50 | lr=1.00e-06 | tr_loss=0.1289 tr_acc=95.28% | val_loss=0.1749 val_acc=93.98% val_F1=93.82%
+[Done] 100pct/seed_42 in 142.7s | best_ep=38 (val_F1=93.98%) | TEST Acc=94.47% | TEST Macro-F1=94.31%
+
+[Start] mode=linear_probe (checkpoint) | regime=100pct (n=18900) | seed=123 | bs=128 | drop_last=False | epochs=50 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/50 | lr=6.00e-04 | tr_loss=0.6324 tr_acc=85.70% | val_loss=0.2884 val_acc=92.05% val_F1=91.89%
+  Epoch  25/50 | lr=1.76e-03 | tr_loss=0.1418 tr_acc=94.98% | val_loss=0.1794 val_acc=93.85% val_F1=93.68%
+  Epoch  50/50 | lr=1.00e-06 | tr_loss=0.1274 tr_acc=95.41% | val_loss=0.1740 val_acc=93.98% val_F1=93.81%
+[Done] 100pct/seed_123 in 149.9s | best_ep=29 (val_F1=94.00%) | TEST Acc=94.42% | TEST Macro-F1=94.31%
+
+[Start] mode=linear_probe (checkpoint) | regime=100pct (n=18900) | seed=999 | bs=128 | drop_last=False | epochs=50 | lr_head=3.0e-03, lr_bb=N/A | trainable=5,130/11,181,642 | norm=train
+  Epoch   1/50 | lr=6.00e-04 | tr_loss=0.6408 tr_acc=85.73% | val_loss=0.2986 val_acc=91.98% val_F1=91.80%
+  Epoch  25/50 | lr=1.76e-03 | tr_loss=0.1424 tr_acc=95.13% | val_loss=0.1866 val_acc=93.65% val_F1=93.52%
+  Epoch  50/50 | lr=1.00e-06 | tr_loss=0.1249 tr_acc=95.56% | val_loss=0.1754 val_acc=93.90% val_F1=93.74%
+[Done] 100pct/seed_999 in 147.8s | best_ep=39 (val_F1=93.97%) | TEST Acc=94.22% | TEST Macro-F1=94.08%
+
+=== Ozet Tablo (Test Seti, 4.050 Goruntu) ===
+Rejim     Train N  Seeds     Accuracy (%)     Macro-F1 (%)
+----------------------------------------------------------
+1pct          189      3     89.95 ± 0.24     89.64 ± 0.21
+5pct          945      3     92.63 ± 0.35     92.42 ± 0.36
+20pct        3780      3     93.43 ± 0.13     93.28 ± 0.12
+100pct      18900      3     94.37 ± 0.13     94.23 ± 0.13
+
+Ozet CSV kaydedildi: C:\Users\USER\Desktop\cv-2\runs\simclr_standard_lp\summary_simclr_standard_lp.csv

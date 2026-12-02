@@ -1,0 +1,66 @@
+{
+  "quality_and_duplicates": {
+    "total_disk_files": 27000,
+    "total_indexed_samples": 27000,
+    "unindexed_files_count": 0,
+    "missing_from_disk_count": 0,
+    "corrupted_files_count": 0,
+    "corrupted_files": [],
+    "invalid_labels_count": 0,
+    "invalid_labels": [],
+    "unexpected_shapes_count": 0,
+    "unexpected_shapes": [],
+    "raw_duplicate_groups_count": 0,
+    "raw_duplicate_extra_files": 0,
+    "pixel_duplicate_groups_count": 0,
+    "pixel_duplicate_extra_files": 0,
+    "pixel_duplicate_examples": []
+  },
+  "train_stats": {
+    "num_train_images": 18900,
+    "train_mean_0_255": [
+      87.6947,
+      96.8883,
+      103.9251
+    ],
+    "train_mean_0_1": [
+      0.343901,
+      0.379954,
+      0.407549
+    ],
+    "train_median_0_255": [
+      75.0,
+      90.0,
+      97.0
+    ],
+    "train_median_0_1": [
+      0.294118,
+      0.352941,
+      0.380392
+    ],
+    "train_global_mean_0_255": 96.1694,
+    "train_global_mean_0_1": 0.377135,
+    "train_global_median_0_255": 90.0,
+    "train_global_median_0_1": 0.352941
+  },
+  "pca": {
+    "pc1_explained_variance_pct": 62.6116,
+    "pc2_explained_variance_pct": 2.6951,
+    "top50_explained_variance_pct": 84.4866
+  },
+  "kmeans": {
+    "n_clusters": 10,
+    "silhouette_score_5000": 0.1335,
+    "adjusted_rand_index": 0.1296,
+    "normalized_mutual_info": 0.25
+  },
+  "tsne": {
+    "train_stratified_samples": 5000,
+    "perplexity": 30
+  },
+  "outputs": {
+    "pca_plot": "C:\\Users\\USER\\Desktop\\cv-2\\outputs\\pca_train.png",
+    "tsne_plot": "C:\\Users\\USER\\Desktop\\cv-2\\outputs\\tsne_train.png",
+    "kmeans_plot": "C:\\Users\\USER\\Desktop\\cv-2\\outputs\\kmeans_clustering_train.png"
+  }
+}

@@ -1,0 +1,26 @@
+# Python / Bytecode / Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw dataset (auto-downloaded via torchvision.datasets.EuroSAT)
+data/
+
+# Large model checkpoints, embeddings, archives, and temporary runs
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.zip
+runs_tmp/
