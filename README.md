@@ -1,7 +1,7 @@
 # Who Understands EuroSAT Better? Scratch, ImageNet, and SimCLR
 
 **Author:** Fatih Gazi Göç — Computer Engineering, Hacettepe University, Ankara, Türkiye (`fatihgazigoc26@hacettepe.edu.tr`)  
-**Full Report:** [SimCLR.pdf](SimCLR.pdf)
+**Full Report:** [report.pdf](report.pdf)
 
 ---
 
@@ -104,7 +104,7 @@ Raw-pixel PCA/K-Means analysis on the 18,900 training images showed that `PC1` e
 ## Repository Structure
 
 ```text
-├── SimCLR.pdf                       # Full IEEE-format project report
+├── report.pdf                       # Full IEEE-format project report
 ├── src/
 │   ├── inspect_eurosat.py           # Dataset download & integrity inspection
 │   ├── prepare_splits.py            # Stratified 70/15/15 split, nested subsets, train mean/std
